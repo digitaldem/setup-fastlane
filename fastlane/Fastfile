@@ -39,8 +39,12 @@ end
 # Auto generate a changelog message
 $changelog = "Maintenance build generated on #{Time.now.strftime("%a. %b %-d %Y")}"
 
-# Set keychain location
-$keychains_path = "~/Library/Keychains"
+# Set keychain location. Absolute, never "~": the path reaches codesign through
+# OTHER_CODE_SIGN_FLAGS, and from Xcode 27 the build system escapes the tilde ("\~/Library/...")
+# rather than expanding it, so codesign looked in a keychain that does not exist and failed every
+# framework with "<sha>: no identity found" (2026-11-30). File.exist? never expanded it either, so
+# the stale-keychain checks below were always false.
+$keychains_path = File.expand_path("~/Library/Keychains")
 
 # Signing assets setup
 $signing_assets_path = "/tmp/SigningAssets"
