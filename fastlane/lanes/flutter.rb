@@ -141,8 +141,7 @@ platform :flutter do
     version = options[:version]
     number = options[:number]
 
-    # Explicit pod install, for an app that still has a Podfile: one whose
-    # plugins are all Swift packages has none, and Flutter builds it without
+    # Explicit pod install for an app that still has a Podfile
     if File.exist?("ios/Podfile")
       Dir.chdir("ios") do
         execute_command("pod install")
