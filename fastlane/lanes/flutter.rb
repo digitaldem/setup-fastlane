@@ -141,9 +141,12 @@ platform :flutter do
     version = options[:version]
     number = options[:number]
 
-    # Explciit pod install
-    Dir.chdir("ios") do
-      execute_command("pod install")
+    # Explicit pod install, for an app that still has a Podfile: one whose
+    # plugins are all Swift packages has none, and Flutter builds it without
+    if File.exist?("ios/Podfile")
+      Dir.chdir("ios") do
+        execute_command("pod install")
+      end
     end
 
     # Build iOS ipa
